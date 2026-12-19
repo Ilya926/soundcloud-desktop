@@ -8,11 +8,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: soundcloud-desktop/src-tauri
       - run: cargo install tauri-cli --version "^2" --locked
       - run: cargo tauri build
-        working-directory: src-tauri
+        working-directory: soundcloud-desktop/src-tauri
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: src-tauri/target/release/bundle/**/*
+          path: soundcloud-desktop/src-tauri/target/release/bundle/**/*
