@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoundCloud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="side">
+      <div class="brand" aria-label="SoundCloud Desktop"><span class="logo" id="logo"></span><b>SoundCloud</b></div>
+      <nav class="nav" aria-label="Разделы">
+        <button data-view="home" class="active"><i data-icon="home"></i><span>Главная</span></button>
+        <button data-view="search"><i data-icon="search"></i><span>Поиск</span></button>
+        <button data-view="wave"><i data-icon="wave"></i><span>Моя волна</span></button>
+        <button data-view="library"><i data-icon="library"></i><span>Библиотека</span></button>
+        <button data-view="settings"><i data-icon="gear"></i><span>Настройки</span></button>
+      </nav>
+      <div id="account"></div>
+    </aside>
+
+    <main id="view" tabindex="-1"></main>
+
+    <aside id="queue" hidden>
+      <header><h2>Очередь</h2><button class="ico" id="queue-close" aria-label="Закрыть очередь">×</button></header>
+      <div id="queue-list"></div>
+    </aside>
+
+    <footer id="player">
+      <div class="now">
+        <div class="art" id="p-art"></div>
+        <div class="txt">
+          <div class="t" id="p-title">Ничего не играет</div>
+          <div class="a" id="p-artist">Выберите трек или включите волну</div>
+        </div>
+        <button class="ico" id="p-like" aria-label="Нравится (L)"></button>
+      </div>
+
+      <div class="ctrl">
+        <button class="ico" id="b-shuffle" aria-label="Перемешать"></button>
+        <button class="ico" id="b-prev" aria-label="Предыдущий (Ctrl+←)"></button>
+        <button class="play" id="b-play" aria-label="Играть / пауза (пробел)"></button>
+        <button class="ico" id="b-next" aria-label="Следующий (Ctrl+→)"></button>
+        <button class="ico rep" id="b-repeat" aria-label="Повтор"><span class="badge" id="rep-badge">1</span></button>
+      </div>
+
+      <div class="seek">
+        <span class="time" id="t-pos">0:00</span>
+        <canvas id="wf" height="48" aria-label="Перемотка"></canvas>
+        <span class="time" id="t-dur">0:00</span>
+      </div>
+
+      <div class="side-ctrl">
+        <button class="ico wave-fb" id="w-like" aria-label="Волна: нравится" hidden></button>
+        <button class="ico wave-fb" id="w-dislike" aria-label="Волна: не нравится" hidden></button>
+        <button class="ico" id="b-mute" aria-label="Звук (M)"></button>
+        <input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость">
+        <button class="ico" id="b-queue" aria-label="Очередь"></button>
+      </div>
+    </footer>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
